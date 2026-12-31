@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>PlotRide — Coming soon</title>
+  <meta name="description" content="Something’s cooking at PlotRide. Coming soon.">
+  <link rel="canonical" href="https://plotride.com/">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #09090b;
+      color: #faf9f3;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 55% 45% at 94% 111%, #ffb91920, transparent),
+        radial-gradient(ellipse 55% 45% at 2% -14%, #ffc53317, transparent),
+        radial-gradient(ellipse at center, #161513, #09090b 66%);
+    }
+    h1 { margin: 0 }
+    img {
+      display: block;
+      width: min(76vw, 68vh, 550px);
+      height: auto;
+      margin: auto;
+    }
+    p {
+      margin: clamp(20px, 3.5vh, 38px) 0 0;
+      font-size: clamp(1.125rem, 2.15vw, 1.875rem);
+      font-weight: 500;
+      letter-spacing: -.025em;
+    }
+    .dots {
+      display: inline-flex;
+      gap: .13em;
+      margin-left: .14em;
+    }
+    .dots i {
+      height: .155em;
+      width: .155em;
+      border-radius: 50%;
+      background-color: #ffe63b;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .dots i { animation: rise 1.8s ease-in-out infinite }
+      .dots i:nth-child(2) { animation-delay: .16s }
+      .dots i:nth-child(3) { animation-delay: .32s }
+      @keyframes rise {
+        0%, 44%, 100% { transform: none; opacity: .58 }
+        22% { transform: translateY(-.22em); opacity: 1 }
+      }
+    }
+    .film {
+      position: absolute;
+      z-index: -1;
+      inset: auto 0 0 auto;
+      width: min(100%, 150vh);
+      height: auto;
+      pointer-events: none;
+    }
+    .film.top {
+      inset: 0 auto auto 0;
+      transform: rotate(180deg);
+      opacity: .52;
+    }
+    @media (max-aspect-ratio: 9/8) {
+      .film { height: 25vh; height: 25svh }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1><img src="/logo.svg" alt="PlotRide" width="290" height="56"></h1>
+    <p>Something’s cooking<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
+  </main>
+  <svg class="film" viewBox="0 0 1440 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="light" x1="0" x2="1">
+        <stop offset="0" stop-color="#836337" stop-opacity="0"/>
+        <stop offset=".37" stop-color="#a16e23" stop-opacity=".18"/>
+        <stop offset=".66" stop-color="#ffcb46" stop-opacity=".82"/>
+        <stop offset=".73" stop-color="#ffdd7c"/>
+        <stop offset=".88" stop-color="#d89127" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#ffc132" stop-opacity=".14"/>
+      </linearGradient>
+      <path id="arc" d="M100 456 C800 132 942 484 1510 10"/>
+      <g id="strip" fill="none" stroke="url(#light)">
+        <use href="#arc" stroke-width="121" opacity=".065"/>
+        <use href="#arc" y="-60" opacity=".4"/>
+        <use href="#arc" y="60" opacity=".23"/>
+        <use href="#arc" y="-47" stroke-width="9" stroke-dasharray="12 13" opacity=".39"/>
+        <use href="#arc" y="47" stroke-width="9" stroke-dasharray="12 13" opacity=".24"/>
+        <use href="#arc" stroke-width="73" stroke-dasharray="137 5" opacity=".05"/>
+      </g>
+    </defs>
+    <use href="#strip"/>
+  </svg>
+  <svg class="film top" viewBox="0 0 1440 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <use href="#strip"/>
+  </svg>
+</body>
+</html>
